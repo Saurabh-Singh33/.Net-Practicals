@@ -1,0 +1,30 @@
+@model InventoryManagement.Models.Product
+@{
+    ViewBag.Title = "Edit Product";
+}
+
+<h2>Edit Product</h2>
+
+@using (Html.BeginForm("Edit", "Products", FormMethod.Post))
+{
+    @Html.HiddenFor(m => m.ProductId)
+    <div>
+        <label>Product Name</label><br />
+        @Html.TextBoxFor(m => m.ProductName, new { required = "required" })
+    </div>
+    <br />
+    <div>
+        <label>Quantity</label><br />
+        @Html.TextBoxFor(m => m.Quantity, new { type = "number", required = "required" })
+    </div>
+    <br />
+    <div>
+        <label>Price</label><br />
+        @Html.TextBoxFor(m => m.Price, new { type = "number", step = "0.01", required = "required" })
+    </div>
+    <br />
+    <button type="submit">Update Product</button>
+}
+
+<br />
+@Html.ActionLink("Back to Inventory", "Index")
