@@ -1,0 +1,78 @@
+@StudentManagementApi_HostAddress = http://localhost:5115
+
+### 1. Health check & Get all students
+GET {{StudentManagementApi_HostAddress}}/api/students
+Accept: application/json
+
+### 2. Search students by name or roll number
+GET {{StudentManagementApi_HostAddress}}/api/students?search=Aarav
+Accept: application/json
+
+### 3. Filter students by Course
+GET {{StudentManagementApi_HostAddress}}/api/students?course=Computer%20Science
+Accept: application/json
+
+### 4. Get Student Statistics
+GET {{StudentManagementApi_HostAddress}}/api/students/stats
+Accept: application/json
+
+### 5. Get Student by ID (Success - 200 OK)
+GET {{StudentManagementApi_HostAddress}}/api/students/1
+Accept: application/json
+
+### 6. Get Student by ID (Not Found - 404)
+GET {{StudentManagementApi_HostAddress}}/api/students/999
+Accept: application/json
+
+### 7. Get Student by Roll Number
+GET {{StudentManagementApi_HostAddress}}/api/students/roll/CS2026-001
+Accept: application/json
+
+### 8. Create a New Student (201 Created)
+POST {{StudentManagementApi_HostAddress}}/api/students
+Content-Type: application/json
+
+{
+  "rollNumber": "AI2026-099",
+  "firstName": "Dev",
+  "lastName": "Kapoor",
+  "email": "dev.kapoor@example.edu",
+  "course": "Artificial Intelligence",
+  "year": 2,
+  "gpa": 9.1
+}
+
+### 9. Create Student Validation Failure (400 Bad Request)
+POST {{StudentManagementApi_HostAddress}}/api/students
+Content-Type: application/json
+
+{
+  "rollNumber": "",
+  "firstName": "",
+  "lastName": "Kapoor",
+  "email": "not-an-email",
+  "course": "",
+  "year": 10,
+  "gpa": 15.0
+}
+
+### 10. Update an Existing Student (200 OK)
+PUT {{StudentManagementApi_HostAddress}}/api/students/1
+Content-Type: application/json
+
+{
+  "firstName": "Aarav",
+  "lastName": "Sharma",
+  "email": "aarav.updated@example.edu",
+  "course": "Computer Science & Engineering",
+  "year": 4,
+  "gpa": 9.6,
+  "isActive": true
+}
+
+### 11. Delete a Student (204 No Content)
+DELETE {{StudentManagementApi_HostAddress}}/api/students/4
+
+### 12. Test Custom Global Exception Middleware (500 Handled Gracefully)
+GET {{StudentManagementApi_HostAddress}}/api/students/test-exception
+Accept: application/json
