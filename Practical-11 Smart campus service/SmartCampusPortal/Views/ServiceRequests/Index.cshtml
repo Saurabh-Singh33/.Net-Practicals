@@ -1,0 +1,175 @@
+@model SmartCampusPortal.Models.ServiceRequestIndexViewModel
+@{
+    ViewData["Title"] = "Campus Service Tickets";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h3 class="fw-bold mb-1 text-dark"><i class="bi bi-ticket-perforated-fill text-primary me-2"></i>Campus Service Tickets</h3>
+        <p class="text-muted small mb-0">Search, filter, track, and manage all student and faculty service requests.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Track" class="btn btn-outline-primary fw-semibold">
+            <i class="bi bi-geo-alt me-1"></i> Track Ticket
+        </a>
+        <a asp-action="Create" class="btn btn-primary fw-bold">
+            <i class="bi bi-plus-circle me-1"></i> Log New Ticket
+        </a>
+    </div>
+</div>
+
+<!-- Filters Form -->
+<div class="portal-card p-4 mb-4">
+    <form method="get" asp-action="Index" class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold text-secondary">Search Keyword</label>
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                <input type="text" name="searchTerm" class="form-control" placeholder="Ticket #, name, building..." value="@Model.Filter.SearchTerm" />
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold text-secondary">Status</label>
+            <select name="status" class="form-select">
+                <option value="">All Statuses</option>
+                @foreach (var s in Enum.GetValues<SmartCampusPortal.Models.RequestStatus>())
+                {
+                    <option value="@s" selected="@(Model.Filter.Status == s)">@s</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold text-secondary">Priority</label>
+            <select name="priority" class="form-select">
+                <option value="">All Priorities</option>
+                @foreach (var p in Enum.GetValues<SmartCampusPortal.Models.RequestPriority>())
+                {
+                    <option value="@p" selected="@(Model.Filter.Priority == p)">@p</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold text-secondary">Department / Service</label>
+            <select name="campusServiceId" class="form-select">
+                <option value="">All Services</option>
+                @foreach (var s in Model.Services)
+                {
+                    <option value="@s.Id" selected="@(Model.Filter.CampusServiceId == s.Id)">@s.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100 fw-semibold">
+                <i class="bi bi-funnel me-1"></i> Filter
+            </button>
+            <a asp-action="Index" class="btn btn-light border" title="Reset Filters">
+                <i class="bi bi-arrow-counterclockwise"></i>
+            </a>
+        </div>
+    </form>
+</div>
+
+<!-- Tickets Table -->
+<div class="portal-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="fw-semibold text-secondary small">Showing @Model.Requests.Count matching requests</span>
+    </div>
+
+    @if (Model.Requests.Count == 0)
+    {
+        <div class="text-center py-5">
+            <div class="fs-1 text-muted mb-2"><i class="bi bi-inbox"></i></div>
+            <h5 class="text-secondary fw-semibold">No tickets match your filter criteria</h5>
+            <p class="small text-muted mb-3">Try adjusting your search keywords or resetting filters.</p>
+            <a asp-action="Index" class="btn btn-sm btn-outline-primary">Reset Filters</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light small text-uppercase">
+                    <tr>
+                        <th>Ticket Code</th>
+                        <th>Requester</th>
+                        <th>Category & Issue</th>
+                        <th>Location</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Requests)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="fw-bold font-monospace text-primary text-decoration-none">
+                                    @item.TicketCode
+                                </a>
+                                <div class="small text-muted">@item.CreatedAt.ToString("MMM dd, yyyy")</div>
+                            </td>
+                            <td>
+                                <div class="fw-semibold text-dark">@item.RequesterName</div>
+                                <span class="badge bg-secondary-subtle text-secondary small">@item.RequesterRole: @item.RequesterId</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-primary border mb-1">
+                                    <i class="bi @item.CampusService?.IconClass me-1"></i>@item.CampusService?.Name
+                                </span>
+                                <div class="fw-semibold text-dark text-truncate" style="max-width: 250px;" title="@item.Title">
+                                    @item.Title
+                                </div>
+                            </td>
+                            <td>
+                                <div class="small fw-semibold text-secondary">@item.CampusBuilding</div>
+                                <div class="small text-muted">@item.RoomOrArea</div>
+                            </td>
+                            <td>
+                                @{
+                                    var priorityClass = item.Priority switch
+                                    {
+                                        SmartCampusPortal.Models.RequestPriority.Low => "badge-priority-low",
+                                        SmartCampusPortal.Models.RequestPriority.Medium => "badge-priority-medium",
+                                        SmartCampusPortal.Models.RequestPriority.High => "badge-priority-high",
+                                        SmartCampusPortal.Models.RequestPriority.Critical => "badge-priority-critical",
+                                        _ => "bg-secondary"
+                                    };
+                                }
+                                <span class="badge @priorityClass px-2 py-1">@item.Priority</span>
+                            </td>
+                            <td>
+                                @{
+                                    var statusClass = item.Status switch
+                                    {
+                                        SmartCampusPortal.Models.RequestStatus.Submitted => "badge-status-submitted",
+                                        SmartCampusPortal.Models.RequestStatus.Assigned => "badge-status-assigned",
+                                        SmartCampusPortal.Models.RequestStatus.InProgress => "badge-status-inprogress",
+                                        SmartCampusPortal.Models.RequestStatus.Resolved => "badge-status-resolved",
+                                        SmartCampusPortal.Models.RequestStatus.Closed => "badge-status-closed",
+                                        _ => "badge-status-rejected"
+                                    };
+                                }
+                                <span class="badge @statusClass px-2 py-1">@item.Status</span>
+                            </td>
+                            <td class="text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary" title="View Details">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="Manage" asp-route-id="@item.Id" class="btn btn-outline-secondary" title="Manage / Assign">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,0 +1,100 @@
+@SmartCampusPortal_HostAddress = http://localhost:5240
+
+### 1. Get Live KPI Statistics
+GET {{SmartCampusPortal_HostAddress}}/api/v1/analytics/stats
+Accept: application/json
+
+###
+
+### 2. Get All Active Campus Services
+GET {{SmartCampusPortal_HostAddress}}/api/v1/analytics/services
+Accept: application/json
+
+###
+
+### 3. Get All Service Requests (Filter by Priority High)
+GET {{SmartCampusPortal_HostAddress}}/api/v1/servicerequests?priority=High
+Accept: application/json
+
+###
+
+### 4. Track Ticket by Unique Reference Code
+GET {{SmartCampusPortal_HostAddress}}/api/v1/servicerequests/track/SC-2026-1001
+Accept: application/json
+
+###
+
+### 5. Submit a New Service Ticket
+POST {{SmartCampusPortal_HostAddress}}/api/v1/servicerequests
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Smart Board Calibration Drift in IoT Lab 102",
+  "description": "The touch stylus on the interactive 85-inch display is misaligned by approximately 5cm toward the bottom-right corner.",
+  "campusServiceId": 2,
+  "requesterName": "Ananya Sharma",
+  "requesterRole": 1,
+  "requesterId": "STU-2024-CS-022",
+  "requesterEmail": "ananya.s@campus.edu",
+  "requesterPhone": "+91 98765 12345",
+  "campusBuilding": "Aryabhatta Academic Block",
+  "roomOrArea": "IoT Lab 102",
+  "priority": 3
+}
+
+###
+
+### 6. Update Ticket Status (Assign Technician & Work Notes)
+PUT {{SmartCampusPortal_HostAddress}}/api/v1/servicerequests/1/status
+Content-Type: application/json
+Accept: application/json
+
+{
+  "status": 3,
+  "assignedTechnician": "Naveen Reddy (Senior Network Engineer)",
+  "technicianNotes": "Configured dual-band 802.11ax radio parameters and cleared DHCP lease exhaustion.",
+  "resolutionSummary": "Rebooted access point AP-302 and verified 180 Mbps throughput."
+}
+
+###
+
+### 7. Submit Requester Rating & Feedback
+POST {{SmartCampusPortal_HostAddress}}/api/v1/servicerequests/1/feedback
+Content-Type: application/json
+Accept: application/json
+
+{
+  "rating": 5,
+  "feedback": "Promptly resolved! The Wi-Fi speeds in Lab 302 are back to normal."
+}
+
+###
+
+### 8. Get All Smart Facilities
+GET {{SmartCampusPortal_HostAddress}}/api/v1/facilities
+Accept: application/json
+
+###
+
+### 9. Reserve a Smart Facility Room
+POST {{SmartCampusPortal_HostAddress}}/api/v1/facilities/book
+Content-Type: application/json
+Accept: application/json
+
+{
+  "facilityId": 1,
+  "bookedBy": "IEEE Student Branch",
+  "userDepartment": "Electronics & Telecommunication",
+  "userEmail": "ieee.branch@campus.edu",
+  "purpose": "Hands-on Microcontroller & ESP32 IoT Cloud Workshop",
+  "startTime": "2026-12-01T10:00:00",
+  "endTime": "2026-12-01T13:00:00",
+  "attendeesCount": 40
+}
+
+###
+
+### 10. Get All Bookings for Facility 1
+GET {{SmartCampusPortal_HostAddress}}/api/v1/facilities/bookings?facilityId=1
+Accept: application/json

@@ -1,0 +1,126 @@
+@model SmartCampusPortal.Models.ServiceRequestCreateViewModel
+@{
+    ViewData["Title"] = "Log Service Ticket";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="portal-card p-4 p-md-5">
+            <div class="d-flex align-items-center gap-3 pb-3 mb-4 border-bottom">
+                <div class="bg-primary text-white rounded-circle p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 54px; height: 54px;">
+                    <i class="bi bi-tools"></i>
+                </div>
+                <div>
+                    <h3 class="fw-bold mb-1 text-dark">Log Campus Service Request</h3>
+                    <p class="text-muted small mb-0">Fill out the details below. Our campus facility dispatch system will route your ticket according to department SLAs.</p>
+                </div>
+            </div>
+
+            <form asp-action="Create" method="post" class="needs-validation">
+                @Html.AntiForgeryToken()
+
+                <div class="row g-3 mb-4">
+                    <div class="col-12">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-person-badge me-2"></i>Requester Information</h6>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="RequestDto.RequesterName" class="form-label small fw-semibold text-secondary"></label>
+                        <input asp-for="RequestDto.RequesterName" class="form-control" placeholder="e.g. Saurabh Shinde" />
+                        <span asp-validation-for="RequestDto.RequesterName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="RequestDto.RequesterRole" class="form-label small fw-semibold text-secondary"></label>
+                        <select asp-for="RequestDto.RequesterRole" class="form-select" asp-items="Html.GetEnumSelectList<SmartCampusPortal.Models.RequesterRole>()"></select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="RequestDto.RequesterId" class="form-label small fw-semibold text-secondary"></label>
+                        <input asp-for="RequestDto.RequesterId" class="form-control" placeholder="e.g. STU-2024-8841" />
+                        <span asp-validation-for="RequestDto.RequesterId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="RequestDto.RequesterEmail" class="form-label small fw-semibold text-secondary"></label>
+                        <input asp-for="RequestDto.RequesterEmail" type="email" class="form-control" placeholder="name@campus.edu" />
+                        <span asp-validation-for="RequestDto.RequesterEmail" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="RequestDto.RequesterPhone" class="form-label small fw-semibold text-secondary"></label>
+                        <input asp-for="RequestDto.RequesterPhone" type="tel" class="form-control" placeholder="+91 98765 43210" />
+                        <span asp-validation-for="RequestDto.RequesterPhone" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-12">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-geo-alt me-2"></i>Campus Location & Priority</h6>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="RequestDto.CampusBuilding" class="form-label small fw-semibold text-secondary"></label>
+                        <select asp-for="RequestDto.CampusBuilding" class="form-select">
+                            <option value="Aryabhatta Academic Block">Aryabhatta Academic Block</option>
+                            <option value="Ramanujan Science Tower">Ramanujan Science Tower</option>
+                            <option value="Turing Tech Pavilion">Turing Tech Pavilion</option>
+                            <option value="Central Learning Library">Central Learning Library</option>
+                            <option value="Boys Hostel Block C">Boys Hostel Block C</option>
+                            <option value="Girls Hostel Block A">Girls Hostel Block A</option>
+                            <option value="Main Administrative Complex">Main Administrative Complex</option>
+                        </select>
+                        <span asp-validation-for="RequestDto.CampusBuilding" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="RequestDto.RoomOrArea" class="form-label small fw-semibold text-secondary"></label>
+                        <input asp-for="RequestDto.RoomOrArea" class="form-control" placeholder="e.g. Lab 304 / Room 210" />
+                        <span asp-validation-for="RequestDto.RoomOrArea" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="RequestDto.Priority" class="form-label small fw-semibold text-secondary"></label>
+                        <select asp-for="RequestDto.Priority" class="form-select" asp-items="Html.GetEnumSelectList<SmartCampusPortal.Models.RequestPriority>()"></select>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-12">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-chat-left-dots me-2"></i>Service Category & Issue Description</h6>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="RequestDto.CampusServiceId" class="form-label small fw-semibold text-secondary"></label>
+                        <select asp-for="RequestDto.CampusServiceId" class="form-select">
+                            @foreach (var s in Model.Services)
+                            {
+                                <option value="@s.Id">@s.Name (@s.Category) - SLA @s.EstimatedSlaHours hrs</option>
+                            }
+                        </select>
+                        <span asp-validation-for="RequestDto.CampusServiceId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="RequestDto.Title" class="form-label small fw-semibold text-secondary"></label>
+                        <input asp-for="RequestDto.Title" class="form-control" placeholder="Brief summary of the issue (e.g. Projector HDMI port broken in Room 204)" />
+                        <span asp-validation-for="RequestDto.Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="RequestDto.Description" class="form-label small fw-semibold text-secondary"></label>
+                        <textarea asp-for="RequestDto.Description" class="form-control" rows="4" placeholder="Detailed explanation of the problem, error messages, or assistance required..."></textarea>
+                        <span asp-validation-for="RequestDto.Description" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                    <a asp-action="Index" class="btn btn-light border px-4">Cancel</a>
+                    <button type="submit" class="btn btn-primary px-4 fw-bold">
+                        <i class="bi bi-send-fill me-1"></i> Submit Ticket
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

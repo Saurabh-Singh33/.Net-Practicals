@@ -1,0 +1,234 @@
+@model SmartCampusPortal.Models.HomeDashboardViewModel
+@{
+    ViewData["Title"] = "Campus Operations & Service Dashboard";
+}
+
+<!-- Hero & Instant Ticket Lookup Banner -->
+<div class="p-4 p-md-5 mb-4 rounded-4 portal-card text-white position-relative overflow-hidden" 
+     style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%);">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3">
+                <i class="bi bi-stars me-1"></i> Next-Gen Smart University
+            </span>
+            <h1 class="display-6 fw-bolder mb-2 text-white">Smart Campus Service Portal</h1>
+            <p class="lead text-light opacity-90 mb-4 fs-6">
+                Unified campus operational ecosystem integrating <strong>ASP.NET Core MVC</strong>, <strong>EF Core Database</strong>, and <strong>RESTful Web APIs</strong> for instant ticket resolution, facility reservations, and real-time SLA monitoring.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="ServiceRequests" asp-action="Create" class="btn btn-warning btn-lg px-4 fw-bold rounded-pill shadow-sm">
+                    <i class="bi bi-plus-circle-fill me-1"></i> Submit Service Ticket
+                </a>
+                <a asp-controller="Facilities" asp-action="Index" class="btn btn-outline-light btn-lg px-4 fw-semibold rounded-pill">
+                    <i class="bi bi-door-open me-1"></i> Book Smart Facility
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Ticket Lookup Card (AJAX Integrated) -->
+        <div class="col-lg-5 mt-4 mt-lg-0">
+            <div class="bg-white text-dark p-4 rounded-4 shadow-lg border border-2 border-primary">
+                <h5 class="fw-bold mb-2 text-primary d-flex align-items-center gap-2">
+                    <i class="bi bi-search"></i> Quick Ticket Tracker
+                </h5>
+                <p class="small text-muted mb-3">Check live status of your campus service request instantly:</p>
+                <form asp-controller="ServiceRequests" asp-action="Track" method="get" class="d-flex gap-2">
+                    <input type="text" name="code" class="form-control form-control-lg border-2" 
+                           placeholder="e.g. SC-2026-1001" required />
+                    <button type="submit" class="btn btn-primary px-3 fw-bold">
+                        <i class="bi bi-arrow-right-short fs-4"></i>
+                    </button>
+                </form>
+                <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top small text-muted">
+                    <span><i class="bi bi-clock-history me-1"></i> Real-time sync</span>
+                    <a asp-controller="ServiceRequests" asp-action="Track" class="text-decoration-none fw-semibold">Interactive Tracker &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Key Performance Indicators (KPIs) -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="portal-card p-3 p-md-4 text-center border-start border-4 border-primary">
+            <div class="text-primary fs-3 mb-1"><i class="bi bi-layers-fill"></i></div>
+            <div class="display-6 fw-bold text-dark">@Model.Stats.TotalRequests</div>
+            <div class="small fw-semibold text-muted text-uppercase tracking-wider">Total Tickets</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="portal-card p-3 p-md-4 text-center border-start border-4 border-warning">
+            <div class="text-warning fs-3 mb-1"><i class="bi bi-hourglass-split"></i></div>
+            <div class="display-6 fw-bold text-dark">@Model.Stats.PendingRequests</div>
+            <div class="small fw-semibold text-muted text-uppercase tracking-wider">Pending Assignment</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="portal-card p-3 p-md-4 text-center border-start border-4 border-info">
+            <div class="text-info fs-3 mb-1"><i class="bi bi-gear-wide-connected"></i></div>
+            <div class="display-6 fw-bold text-dark">@Model.Stats.InProgressRequests</div>
+            <div class="small fw-semibold text-muted text-uppercase tracking-wider">In Progress</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="portal-card p-3 p-md-4 text-center border-start border-4 border-success">
+            <div class="text-success fs-3 mb-1"><i class="bi bi-check-circle-fill"></i></div>
+            <div class="display-6 fw-bold text-dark">@Model.Stats.ResolvedRequests</div>
+            <div class="small fw-semibold text-muted text-uppercase tracking-wider">Resolved Tickets</div>
+        </div>
+    </div>
+</div>
+
+<!-- Services Catalog Cards -->
+<div class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="fw-bold mb-0 text-dark"><i class="bi bi-grid-fill text-primary me-2"></i>Campus Service Catalog</h4>
+            <p class="text-muted small mb-0">Browse specialized campus departments with guaranteed Service Level Agreements (SLAs)</p>
+        </div>
+        <span class="badge bg-secondary rounded-pill px-3 py-2">@Model.Services.Count Active Departments</span>
+    </div>
+
+    <div class="row g-3">
+        @foreach (var s in Model.Services)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="portal-card p-3 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="badge bg-primary-subtle text-primary fw-semibold px-2 py-1 rounded">@s.Category</span>
+                            <span class="badge bg-light text-secondary border small"><i class="bi bi-clock me-1"></i>SLA: @s.EstimatedSlaHours hrs</span>
+                        </div>
+                        <div class="d-flex align-items-start gap-3 mb-2">
+                            <div class="bg-primary text-white rounded-3 p-2 fs-4 text-center" style="width: 46px; height: 46px;">
+                                <i class="bi @s.IconClass"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1 text-dark">@s.Name</h6>
+                                <p class="small text-muted mb-0">Officer: @s.LeadOfficer</p>
+                            </div>
+                        </div>
+                        <p class="small text-secondary mb-3">@s.Description</p>
+                    </div>
+                    <div class="pt-2 border-top d-flex justify-content-between align-items-center">
+                        <span class="small text-muted"><i class="bi bi-envelope me-1"></i>@s.DepartmentEmail</span>
+                        <a asp-controller="ServiceRequests" asp-action="Create" asp-route-serviceId="@s.Id" class="btn btn-sm btn-outline-primary fw-semibold">
+                            Request <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Recent Service Requests Table & Featured Facilities -->
+<div class="row g-4">
+    <!-- Recent Requests -->
+    <div class="col-lg-8">
+        <div class="portal-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-activity text-danger me-2"></i>Live Service Tickets</h5>
+                <a asp-controller="ServiceRequests" asp-action="Index" class="btn btn-sm btn-light border fw-semibold">
+                    View All Tickets <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light small text-uppercase">
+                        <tr>
+                            <th>Ticket</th>
+                            <th>Issue Summary</th>
+                            <th>Building</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var req in Model.RecentRequests)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="fw-bold text-primary font-monospace">@req.TicketCode</span>
+                                    <div class="small text-muted">@req.CreatedAt.ToString("MMM dd, HH:mm")</div>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold text-dark text-truncate" style="max-width: 220px;" title="@req.Title">@req.Title</div>
+                                    <span class="badge bg-light text-secondary border small">@req.CampusService?.Category</span>
+                                </td>
+                                <td>
+                                    <span class="small text-secondary">@req.CampusBuilding</span>
+                                    <div class="small text-muted">@req.RoomOrArea</div>
+                                </td>
+                                <td>
+                                    @{
+                                        var priorityClass = req.Priority switch
+                                        {
+                                            SmartCampusPortal.Models.RequestPriority.Low => "badge-priority-low",
+                                            SmartCampusPortal.Models.RequestPriority.Medium => "badge-priority-medium",
+                                            SmartCampusPortal.Models.RequestPriority.High => "badge-priority-high",
+                                            SmartCampusPortal.Models.RequestPriority.Critical => "badge-priority-critical",
+                                            _ => "bg-secondary"
+                                        };
+                                    }
+                                    <span class="badge @priorityClass px-2 py-1">@req.Priority</span>
+                                </td>
+                                <td>
+                                    @{
+                                        var statusClass = req.Status switch
+                                        {
+                                            SmartCampusPortal.Models.RequestStatus.Submitted => "badge-status-submitted",
+                                            SmartCampusPortal.Models.RequestStatus.Assigned => "badge-status-assigned",
+                                            SmartCampusPortal.Models.RequestStatus.InProgress => "badge-status-inprogress",
+                                            SmartCampusPortal.Models.RequestStatus.Resolved => "badge-status-resolved",
+                                            SmartCampusPortal.Models.RequestStatus.Closed => "badge-status-closed",
+                                            _ => "badge-status-rejected"
+                                        };
+                                    }
+                                    <span class="badge @statusClass px-2 py-1">@req.Status</span>
+                                </td>
+                                <td>
+                                    <a asp-controller="ServiceRequests" asp-action="Details" asp-route-id="@req.Id" class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Smart Facilities -->
+    <div class="col-lg-4">
+        <div class="portal-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-building-check text-success me-2"></i>Smart Facilities</h5>
+                <a asp-controller="Facilities" asp-action="Index" class="btn btn-sm btn-light border fw-semibold">More</a>
+            </div>
+
+            <div class="d-flex flex-column gap-3">
+                @foreach (var fac in Model.FeaturedFacilities)
+                {
+                    <div class="border rounded-3 p-3 bg-light-subtle">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <h6 class="fw-bold mb-0 text-dark">@fac.Name</h6>
+                            <span class="badge bg-success-subtle text-success border border-success-subtle small">Available</span>
+                        </div>
+                        <p class="small text-muted mb-2"><i class="bi bi-geo-alt me-1"></i>@fac.Building, @fac.Floor</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-secondary"><i class="bi bi-people me-1"></i>Cap: @fac.Capacity</span>
+                            <a asp-controller="Facilities" asp-action="Book" asp-route-facilityId="@fac.Id" class="btn btn-xs btn-primary px-3 py-1 rounded-pill small">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

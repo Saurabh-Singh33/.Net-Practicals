@@ -1,0 +1,170 @@
+@{
+    ViewData["Title"] = "Architecture & Integration Specification";
+}
+
+<div class="container py-3">
+    <!-- Header -->
+    <div class="portal-card p-4 p-md-5 mb-4 text-white" 
+         style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);">
+        <div class="badge bg-info text-dark px-3 py-2 rounded-pill fw-bold mb-3">
+            <i class="bi bi-diagram-3-fill me-1"></i> Practical 11 Architecture Specification
+        </div>
+        <h2 class="display-6 fw-bold mb-2 text-white">Smart Campus Feature Extension: MVC + Database + API Integration</h2>
+        <p class="lead text-light opacity-90 fs-6 mb-0">
+            Comprehensive demonstration of a clean 3-tier enterprise .NET application orchestrating ASP.NET Core MVC (Presentation), Entity Framework Core (Persistence & Relational Database), and RESTful Web APIs (Integration).
+        </p>
+    </div>
+
+    <!-- 3 Pillars Row -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="portal-card p-4 h-100 border-top border-4 border-primary">
+                <div class="fs-2 text-primary mb-2"><i class="bi bi-window-fullscreen"></i></div>
+                <h5 class="fw-bold text-dark mb-2">1. ASP.NET Core MVC</h5>
+                <p class="text-secondary small mb-3">
+                    Provides an accessible, server-rendered web UI for students, faculty, and administrators.
+                </p>
+                <ul class="list-unstyled small text-muted mb-0">
+                    <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Razor Views with Bootstrap 5 layout</li>
+                    <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Strongly-typed ViewModels & Forms</li>
+                    <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Data Annotations & CSRF Tokens</li>
+                    <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> AJAX fetch consumption of REST API</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="portal-card p-4 h-100 border-top border-4 border-success">
+                <div class="fs-2 text-success mb-2"><i class="bi bi-database-fill-gear"></i></div>
+                <h5 class="fw-bold text-dark mb-2">2. Relational Database</h5>
+                <p class="text-secondary small mb-3">
+                    Persistent relational data store modeled via Entity Framework Core with automatic migrations and SQL export.
+                </p>
+                <ul class="list-unstyled small text-muted mb-0">
+                    <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> EF Core SQLite (Zero-config execution)</li>
+                    <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Complete SQL Server script (<code>SmartCampusDB.sql</code>)</li>
+                    <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Foreign Keys, Constraints, Unique Indexes</li>
+                    <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Automated initial seed data on startup</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="portal-card p-4 h-100 border-top border-4 border-info">
+                <div class="fs-2 text-info mb-2"><i class="bi bi-braces-asterisk"></i></div>
+                <h5 class="fw-bold text-dark mb-2">3. RESTful Web API</h5>
+                <p class="text-secondary small mb-3">
+                    Decoupled JSON endpoints enabling mobile apps, campus IoT kiosks, and third-party campus integrations.
+                </p>
+                <ul class="list-unstyled small text-muted mb-0">
+                    <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Full CRUD REST operations</li>
+                    <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Standardized <code>ApiResponse&lt;T&gt;</code> envelope</li>
+                    <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Interactive Scalar OpenAPI Documentation</li>
+                    <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Query filtering & status mutation endpoints</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Architectural Pipeline Flowchart -->
+    <div class="portal-card p-4 mb-4">
+        <h5 class="fw-bold text-dark mb-3"><i class="bi bi-diagram-2-fill text-primary me-2"></i>Integrated System Flow</h5>
+        <div class="bg-light p-4 rounded-3 border text-center font-monospace small">
+            <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
+                <span class="badge bg-dark p-2 fs-6">User Browser (Razor UI / AJAX)</span>
+                <span class="fs-4 text-muted">&harr;</span>
+                <span class="badge bg-primary p-2 fs-6">ASP.NET Core MVC &amp; Web API Controllers</span>
+                <span class="fs-4 text-muted">&harr;</span>
+                <span class="badge bg-info text-dark p-2 fs-6">Scoped Service Layer (DI)</span>
+                <span class="fs-4 text-muted">&harr;</span>
+                <span class="badge bg-success p-2 fs-6">EF Core DbContext (SmartCampusDbContext)</span>
+                <span class="fs-4 text-muted">&harr;</span>
+                <span class="badge bg-secondary p-2 fs-6">SQLite / SQL Server Database</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Endpoints Summary Table -->
+    <div class="portal-card p-4">
+        <h5 class="fw-bold text-dark mb-3"><i class="bi bi-code-square text-primary me-2"></i>Public REST API Reference</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped small align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>HTTP Method</th>
+                        <th>Endpoint Route</th>
+                        <th>Description</th>
+                        <th>Status Codes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge bg-primary">GET</span></td>
+                        <td><code>/api/v1/servicerequests</code></td>
+                        <td>Retrieve all tickets with optional filtering by status, priority, or search term</td>
+                        <td>200 OK</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge bg-primary">GET</span></td>
+                        <td><code>/api/v1/servicerequests/{id}</code></td>
+                        <td>Get detailed ticket data by primary key ID</td>
+                        <td>200 OK, 404 Not Found</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge bg-primary">GET</span></td>
+                        <td><code>/api/v1/servicerequests/track/{ticketCode}</code></td>
+                        <td>Direct ticket status lookup by reference code (e.g. SC-2026-1001)</td>
+                        <td>200 OK, 404 Not Found</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge bg-success">POST</span></td>
+                        <td><code>/api/v1/servicerequests</code></td>
+                        <td>Submit a new service ticket with model validation</td>
+                        <td>201 Created, 400 Bad Request</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge bg-warning text-dark">PUT</span></td>
+                        <td><code>/api/v1/servicerequests/{id}/status</code></td>
+                        <td>Update ticket status, assign technician, and record resolution notes</td>
+                        <td>200 OK, 400 Bad Request, 404 Not Found</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge bg-success">POST</span></td>
+                        <td><code>/api/v1/servicerequests/{id}/feedback</code></td>
+                        <td>Submit student rating (1-5 stars) and resolution feedback</td>
+                        <td>200 OK, 400 Bad Request, 404 Not Found</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge bg-danger">DELETE</span></td>
+                        <td><code>/api/v1/servicerequests/{id}</code></td>
+                        <td>Remove a service request ticket</td>
+                        <td>200 OK, 404 Not Found</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge bg-primary">GET</span></td>
+                        <td><code>/api/v1/facilities</code></td>
+                        <td>List all campus smart halls, capacity, and live availability</td>
+                        <td>200 OK</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge bg-success">POST</span></td>
+                        <td><code>/api/v1/facilities/book</code></td>
+                        <td>Reserve a facility room with start/end time validation</td>
+                        <td>201 Created, 400 Bad Request</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge bg-primary">GET</span></td>
+                        <td><code>/api/v1/analytics/stats</code></td>
+                        <td>Get real-time KPI counts, resolution metrics, and facility utilization</td>
+                        <td>200 OK</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-3 text-end">
+            <a href="/scalar/v1" target="_blank" class="btn btn-outline-primary btn-sm fw-semibold">
+                <i class="bi bi-box-arrow-up-right me-1"></i> Open Interactive Scalar API Documentation
+            </a>
+        </div>
+    </div>
+</div>

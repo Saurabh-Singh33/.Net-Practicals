@@ -1,0 +1,87 @@
+@model SmartCampusPortal.Models.FacilityBookingViewModel
+@{
+    ViewData["Title"] = "Reserve Smart Facility";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="portal-card p-4 p-md-5">
+            <div class="d-flex align-items-center gap-3 pb-3 mb-4 border-bottom">
+                <div class="bg-primary text-white rounded-circle p-3 fs-3 d-flex align-items-center justify-content-center" style="width: 54px; height: 54px;">
+                    <i class="bi bi-calendar2-check"></i>
+                </div>
+                <div>
+                    <h3 class="fw-bold mb-1 text-dark">Reserve Campus Smart Facility</h3>
+                    <p class="text-muted small mb-0">Select facility, date, duration, and purpose. Instant confirmation upon schedule availability.</p>
+                </div>
+            </div>
+
+            <form asp-action="Book" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="row g-3 mb-4">
+                    <div class="col-12">
+                        <label asp-for="BookingDto.FacilityId" class="form-label small fw-semibold text-secondary">Select Facility</label>
+                        <select asp-for="BookingDto.FacilityId" class="form-select form-select-lg">
+                            @foreach (var fac in Model.Facilities)
+                            {
+                                <option value="@fac.Id">@fac.Name - @fac.Building (@fac.Floor) [Max: @fac.Capacity]</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="BookingDto.BookedBy" class="form-label small fw-semibold text-secondary"></label>
+                        <input asp-for="BookingDto.BookedBy" class="form-control" placeholder="e.g. ACM Student Chapter / Prof. Joshi" />
+                        <span asp-validation-for="BookingDto.BookedBy" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="BookingDto.UserDepartment" class="form-label small fw-semibold text-secondary"></label>
+                        <input asp-for="BookingDto.UserDepartment" class="form-control" placeholder="e.g. Department of Computer Science" />
+                        <span asp-validation-for="BookingDto.UserDepartment" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="BookingDto.UserEmail" class="form-label small fw-semibold text-secondary"></label>
+                        <input asp-for="BookingDto.UserEmail" type="email" class="form-control" placeholder="organizer@campus.edu" />
+                        <span asp-validation-for="BookingDto.UserEmail" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="BookingDto.AttendeesCount" class="form-label small fw-semibold text-secondary"></label>
+                        <input asp-for="BookingDto.AttendeesCount" type="number" class="form-control" min="1" max="500" />
+                        <span asp-validation-for="BookingDto.AttendeesCount" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="BookingDto.StartTime" class="form-label small fw-semibold text-secondary"></label>
+                        <input asp-for="BookingDto.StartTime" type="datetime-local" class="form-control" 
+                               value="@Model.BookingDto.StartTime.ToString("yyyy-MM-ddTHH:mm")" />
+                        <span asp-validation-for="BookingDto.StartTime" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="BookingDto.EndTime" class="form-label small fw-semibold text-secondary"></label>
+                        <input asp-for="BookingDto.EndTime" type="datetime-local" class="form-control" 
+                               value="@Model.BookingDto.EndTime.ToString("yyyy-MM-ddTHH:mm")" />
+                        <span asp-validation-for="BookingDto.EndTime" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="BookingDto.Purpose" class="form-label small fw-semibold text-secondary"></label>
+                        <textarea asp-for="BookingDto.Purpose" class="form-control" rows="3" placeholder="Describe workshop, seminar, guest lecture, or hackathon agenda..."></textarea>
+                        <span asp-validation-for="BookingDto.Purpose" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                    <a asp-action="Index" class="btn btn-light border px-4">Cancel</a>
+                    <button type="submit" class="btn btn-primary px-4 fw-bold">
+                        <i class="bi bi-calendar-check-fill me-1"></i> Confirm Reservation
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

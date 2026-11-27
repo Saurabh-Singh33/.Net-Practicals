@@ -1,0 +1,68 @@
+@model SmartCampusPortal.DTOs.ServiceRequestUpdateStatusDto
+@{
+    var req = ViewBag.Request as SmartCampusPortal.Models.ServiceRequest;
+    ViewData["Title"] = $"Manage Ticket #{req?.TicketCode}";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="portal-card p-4 p-md-5">
+            <div class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom">
+                <div>
+                    <span class="badge bg-secondary font-monospace mb-1">@req?.TicketCode</span>
+                    <h3 class="fw-bold mb-0 text-dark">Manage Service Request</h3>
+                </div>
+                <a asp-action="Details" asp-route-id="@req?.Id" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Details
+                </a>
+            </div>
+
+            <!-- Issue Summary Preview -->
+            <div class="p-3 bg-light rounded-3 mb-4 small">
+                <div class="row g-2">
+                    <div class="col-md-6"><strong>Issue:</strong> @req?.Title</div>
+                    <div class="col-md-6"><strong>Department:</strong> @req?.CampusService?.Name</div>
+                    <div class="col-md-6"><strong>Requester:</strong> @req?.RequesterName (@req?.RequesterId)</div>
+                    <div class="col-md-6"><strong>Building / Room:</strong> @req?.CampusBuilding, @req?.RoomOrArea</div>
+                </div>
+            </div>
+
+            <!-- Status Update Form -->
+            <form asp-action="Manage" asp-route-id="@req?.Id" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="Status" class="form-label small fw-semibold text-secondary"></label>
+                        <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<SmartCampusPortal.Models.RequestStatus>()"></select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="AssignedTechnician" class="form-label small fw-semibold text-secondary"></label>
+                        <input asp-for="AssignedTechnician" class="form-control" placeholder="e.g. Er. Naveen Sharma (Network Admin)" />
+                        <span asp-validation-for="AssignedTechnician" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="TechnicianNotes" class="form-label small fw-semibold text-secondary"></label>
+                        <textarea asp-for="TechnicianNotes" class="form-control" rows="3" placeholder="Inspection notes, replacement parts needed, diagnostic observations..."></textarea>
+                        <span asp-validation-for="TechnicianNotes" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="ResolutionSummary" class="form-label small fw-semibold text-secondary"></label>
+                        <textarea asp-for="ResolutionSummary" class="form-control" rows="3" placeholder="Describe actions taken to fix the issue and confirm operational status..."></textarea>
+                        <span asp-validation-for="ResolutionSummary" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                    <a asp-action="Details" asp-route-id="@req?.Id" class="btn btn-light border px-4">Cancel</a>
+                    <button type="submit" class="btn btn-primary px-4 fw-bold">
+                        <i class="bi bi-save me-1"></i> Update Ticket Status
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

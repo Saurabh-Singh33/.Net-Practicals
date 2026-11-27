@@ -1,0 +1,208 @@
+@model SmartCampusPortal.Models.ServiceRequest
+@{
+    ViewData["Title"] = $"Ticket #{Model.TicketCode}";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <!-- Top Navigation -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Back to Tickets
+            </a>
+            <div class="d-flex gap-2">
+                <a asp-action="Manage" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary fw-semibold">
+                    <i class="bi bi-gear-fill me-1"></i> Manage / Assign Ticket
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Ticket Card -->
+        <div class="portal-card p-4 p-md-5 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start pb-4 border-bottom gap-3">
+                <div>
+                    <span class="badge bg-primary-subtle text-primary font-monospace fs-6 px-3 py-1 mb-2">
+                        @Model.TicketCode
+                    </span>
+                    <h3 class="fw-bold text-dark mb-1">@Model.Title</h3>
+                    <p class="small text-muted mb-0">
+                        Logged on @Model.CreatedAt.ToString("MMMM dd, yyyy 'at' hh:mm tt") &bull; Category: <strong>@Model.CampusService?.Name</strong>
+                    </p>
+                </div>
+                <div class="d-flex flex-column align-items-end gap-2">
+                    @{
+                        var statusBadge = Model.Status switch
+                        {
+                            SmartCampusPortal.Models.RequestStatus.Submitted => "badge-status-submitted",
+                            SmartCampusPortal.Models.RequestStatus.Assigned => "badge-status-assigned",
+                            SmartCampusPortal.Models.RequestStatus.InProgress => "badge-status-inprogress",
+                            SmartCampusPortal.Models.RequestStatus.Resolved => "badge-status-resolved",
+                            SmartCampusPortal.Models.RequestStatus.Closed => "badge-status-closed",
+                            _ => "badge-status-rejected"
+                        };
+
+                        var priorityBadge = Model.Priority switch
+                        {
+                            SmartCampusPortal.Models.RequestPriority.Low => "badge-priority-low",
+                            SmartCampusPortal.Models.RequestPriority.Medium => "badge-priority-medium",
+                            SmartCampusPortal.Models.RequestPriority.High => "badge-priority-high",
+                            SmartCampusPortal.Models.RequestPriority.Critical => "badge-priority-critical",
+                            _ => "bg-secondary"
+                        };
+                    }
+                    <span class="badge @statusBadge px-3 py-2 fs-6">@Model.Status</span>
+                    <span class="badge @priorityBadge px-2 py-1">Priority: @Model.Priority</span>
+                </div>
+            </div>
+
+            <!-- Visual Progress Stepper -->
+            <div class="my-4 py-3 bg-light rounded-4 px-3">
+                <h6 class="text-uppercase small text-muted fw-bold mb-3 text-center">Ticket Lifecycle Progression</h6>
+                <div class="d-flex justify-content-between text-center position-relative">
+                    @{
+                        int currentStep = (int)Model.Status;
+                    }
+                    <div class="flex-fill">
+                        <div class="rounded-circle mx-auto mb-1 d-flex align-items-center justify-content-center @(currentStep >= 1 ? "bg-primary text-white" : "bg-secondary-subtle text-muted")" style="width: 36px; height: 36px;">
+                            <i class="bi bi-file-earmark-check"></i>
+                        </div>
+                        <span class="small fw-semibold @(currentStep >= 1 ? "text-primary" : "text-muted")">Submitted</span>
+                    </div>
+                    <div class="flex-fill">
+                        <div class="rounded-circle mx-auto mb-1 d-flex align-items-center justify-content-center @(currentStep >= 2 ? "bg-primary text-white" : "bg-secondary-subtle text-muted")" style="width: 36px; height: 36px;">
+                            <i class="bi bi-person-check"></i>
+                        </div>
+                        <span class="small fw-semibold @(currentStep >= 2 ? "text-primary" : "text-muted")">Assigned</span>
+                    </div>
+                    <div class="flex-fill">
+                        <div class="rounded-circle mx-auto mb-1 d-flex align-items-center justify-content-center @(currentStep >= 3 ? "bg-primary text-white" : "bg-secondary-subtle text-muted")" style="width: 36px; height: 36px;">
+                            <i class="bi bi-tools"></i>
+                        </div>
+                        <span class="small fw-semibold @(currentStep >= 3 ? "text-primary" : "text-muted")">In Progress</span>
+                    </div>
+                    <div class="flex-fill">
+                        <div class="rounded-circle mx-auto mb-1 d-flex align-items-center justify-content-center @(currentStep >= 4 ? "bg-success text-white" : "bg-secondary-subtle text-muted")" style="width: 36px; height: 36px;">
+                            <i class="bi bi-check-lg"></i>
+                        </div>
+                        <span class="small fw-semibold @(currentStep >= 4 ? "text-success" : "text-muted")">Resolved</span>
+                    </div>
+                    <div class="flex-fill">
+                        <div class="rounded-circle mx-auto mb-1 d-flex align-items-center justify-content-center @(currentStep >= 5 ? "bg-dark text-white" : "bg-secondary-subtle text-muted")" style="width: 36px; height: 36px;">
+                            <i class="bi bi-archive"></i>
+                        </div>
+                        <span class="small fw-semibold @(currentStep >= 5 ? "text-dark" : "text-muted")">Closed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ticket Info Grid -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="p-3 bg-light rounded-3 h-100">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-person-lines-fill me-2"></i>Requester Details</h6>
+                        <ul class="list-unstyled small mb-0">
+                            <li class="mb-2"><strong>Name:</strong> @Model.RequesterName</li>
+                            <li class="mb-2"><strong>Role & ID:</strong> @Model.RequesterRole (@Model.RequesterId)</li>
+                            <li class="mb-2"><strong>Email:</strong> <a href="mailto:@Model.RequesterEmail">@Model.RequesterEmail</a></li>
+                            <li class="mb-0"><strong>Phone:</strong> @Model.RequesterPhone</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="p-3 bg-light rounded-3 h-100">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-geo-fill me-2"></i>Location & Service SLA</h6>
+                        <ul class="list-unstyled small mb-0">
+                            <li class="mb-2"><strong>Campus Building:</strong> @Model.CampusBuilding</li>
+                            <li class="mb-2"><strong>Room / Area:</strong> @Model.RoomOrArea</li>
+                            <li class="mb-2"><strong>Responsible Dept:</strong> @Model.CampusService?.Name</li>
+                            <li class="mb-0"><strong>Expected Resolution SLA:</strong> @Model.CampusService?.EstimatedSlaHours hours</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problem Description -->
+            <div class="mb-4">
+                <h6 class="fw-bold text-dark mb-2"><i class="bi bi-card-text text-primary me-2"></i>Detailed Issue Description</h6>
+                <div class="p-3 bg-light rounded-3 border">
+                    <p class="mb-0 text-secondary" style="white-space: pre-line;">@Model.Description</p>
+                </div>
+            </div>
+
+            <!-- Technician & Resolution Section -->
+            <div class="mb-4 p-4 rounded-3 border @(Model.Status == SmartCampusPortal.Models.RequestStatus.Resolved ? "bg-success-subtle border-success-subtle" : "bg-light")">
+                <h6 class="fw-bold text-dark mb-3"><i class="bi bi-wrench-adjustable text-primary me-2"></i>Dispatch & Resolution Information</h6>
+                <div class="row g-3 small">
+                    <div class="col-md-6">
+                        <strong>Assigned Technician:</strong>
+                        <div class="text-secondary mt-1">@(Model.AssignedTechnician ?? "Pending Assignment")</div>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Resolution Timestamp:</strong>
+                        <div class="text-secondary mt-1">@(Model.ResolvedAt?.ToString("MMM dd, yyyy hh:mm tt") ?? "In Progress")</div>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(Model.TechnicianNotes))
+                    {
+                        <div class="col-12 mt-2">
+                            <strong>Technician Notes:</strong>
+                            <div class="text-secondary mt-1">@Model.TechnicianNotes</div>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.ResolutionSummary))
+                    {
+                        <div class="col-12 mt-2">
+                            <strong>Resolution Summary:</strong>
+                            <div class="text-success fw-semibold mt-1">@Model.ResolutionSummary</div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Rating & Feedback Section -->
+            @if (Model.Status == SmartCampusPortal.Models.RequestStatus.Resolved || Model.Status == SmartCampusPortal.Models.RequestStatus.Closed)
+            {
+                <div class="p-4 border rounded-4 bg-white shadow-sm">
+                    <h6 class="fw-bold text-dark mb-2"><i class="bi bi-star-fill text-warning me-2"></i>Student / Requester Feedback</h6>
+                    @if (Model.StudentRating.HasValue)
+                    {
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <div class="text-warning fs-5">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="bi @(i <= Model.StudentRating.Value ? "bi-star-fill" : "bi-star")"></i>
+                                }
+                            </div>
+                            <span class="fw-bold text-dark">(@Model.StudentRating.Value / 5 Stars)</span>
+                        </div>
+                        <p class="small text-muted mb-0">"@Model.StudentFeedback"</p>
+                    }
+                    else
+                    {
+                        <p class="small text-muted mb-3">How satisfied are you with this resolution? Please rate the service:</p>
+                        <form asp-action="Feedback" asp-route-id="@Model.Id" method="post" class="row g-3">
+                            @Html.AntiForgeryToken()
+                            <div class="col-md-3">
+                                <label class="form-label small fw-semibold">Rating</label>
+                                <select name="rating" class="form-select form-select-sm">
+                                    <option value="5">&#9733;&#9733;&#9733;&#9733;&#9733; 5 Stars (Excellent)</option>
+                                    <option value="4">&#9733;&#9733;&#9733;&#9733; 4 Stars (Good)</option>
+                                    <option value="3">&#9733;&#9733;&#9733; 3 Stars (Satisfactory)</option>
+                                    <option value="2">&#9733;&#9733; 2 Stars (Needs Improvement)</option>
+                                    <option value="1">&#9733; 1 Star (Poor)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-7">
+                                <label class="form-label small fw-semibold">Comments</label>
+                                <input type="text" name="comments" class="form-control form-control-sm" placeholder="Any comments regarding speed or technician assistance..." />
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="submit" class="btn btn-sm btn-primary w-100 fw-semibold">Submit</button>
+                            </div>
+                        </form>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
