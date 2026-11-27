@@ -3,7 +3,7 @@
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 The **Smart Campus Service Portal** is a production-grade enterprise web application built on **.NET 10**. It showcases an end-to-end integration of the three fundamental pillars of modern software development:
 1. **Presentation Layer (MVC)**: Server-side rendered Razor Views styled with **Bootstrap 5**, client-side validation, interactive dashboards, ticket status steppers, and responsive mobile-first UI.
 2. **Persistence Layer (Database & EF Core)**: Relational database management using **Entity Framework Core**, automatic SQLite file creation and seeding (`DbInitializer`), alongside a production-ready SQL Server DDL/DML script (`SmartCampusDB.sql`).
@@ -11,7 +11,7 @@ The **Smart Campus Service Portal** is a production-grade enterprise web applica
 
 ---
 
-## 🎯 Practical Objectives
+##  Practical Objectives
 1. **Unified Architecture**: Combine ASP.NET Core MVC controllers and API controllers within a single cleanly architected solution.
 2. **Relational Data Modeling**: Implement 1-to-many relational mappings between `CampusService` and `ServiceRequest`, and `Facility` and `FacilityBooking`.
 3. **Dependency Injection & Clean Separation**: Isolate business logic into scoped services (`ICampusCatalogService`, `IServiceRequestService`, `IFacilityService`).
@@ -20,7 +20,7 @@ The **Smart Campus Service Portal** is a production-grade enterprise web applica
 
 ---
 
-## 🏛️ System Architecture
+##  System Architecture
 
 ### 3-Tier Integrated Pipeline
 
@@ -62,7 +62,7 @@ The **Smart Campus Service Portal** is a production-grade enterprise web applica
 
 ---
 
-## 🗄️ Database Design & Relational Schema
+## Database Design & Relational Schema
 
 ### Entity-Relationship (ER) Overview
 - **`CampusServices`** (1) ───< **`ServiceRequests`** (Many)
